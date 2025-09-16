@@ -1,0 +1,6 @@
+@NanoHealthSuite.API_HostAddress = http://localhost:5080
+
+GET {{NanoHealthSuite.API_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

@@ -1,0 +1,58 @@
+Workflow Tracking System – Documentation
+- Overview
+
+This project is a Workflow Tracking System built with .NET 6 Web API and Entity Framework Core.
+It allows organizations to define workflows, manage execution, and track active/completed processes with validation support.
+
+Project Setup
+1. Clone the repository
+git clone https://github.com/your-username/workflow-tracking-system.git
+cd workflow-tracking-system
+
+2. Database setup
+
+The project uses Entity Framework Core Code-First with SQL Server (can be swapped with SQLite for testing).
+
+Update the connection string in appsettings.json:
+
+"ConnectionStrings": {
+  "DefaultConnection": "Server=localhost;Database=WorkflowDB;Trusted_Connection=True;MultipleActiveResultSets=true"
+}
+
+
+Run migrations:
+
+dotnet ef database update
+
+3. Run the API
+dotnet run
+
+
+The API will be available at:
+
+https://localhost:5001/swagger
+
+
+Swagger UI is enabled for easy testing.
+
+- API Endpoints
+1- Workflow Management
+
+Create a new workflow
+POST /v1/workflows
+
+Get all workflows
+GET /v1/workflows
+
+2- Process Execution
+
+Start a process
+POST /v1/processes/start
+
+Execute a step
+POST /v1/processes/execute
+
+3- Process Tracking
+
+Retrieve processes
+GET /v1/processes?workflow_id=123&status=Active&assigned_to=manager

@@ -1,0 +1,18 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace NanoHealthSuite.Application.Dtos
+{
+    public class CreateStepDto
+    {
+        public string StepName { get; set; }
+        public string AssignedTo { get; set; }
+        public string ActionType { get; set; }
+        public string NextStep { get; set; }
+        public bool RequiresValidation { get; set; } = false;
+        public string ValidationEndpoint { get; set; }
+    }
+}
